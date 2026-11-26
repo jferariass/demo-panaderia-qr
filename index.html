@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panadería Artesanal — Catálogo QR &amp; Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf7f0;
+      --bg-card: #ffffff;
+      --bg-soft: #f4eadc;
+      --cacao: #2c1b12;
+      --cacao-mid: #5b3b29;
+      --muted: #7c6758;
+      --gold: #c97a2b;
+      --gold-dark: #a65e18;
+      --gold-soft: rgba(201, 122, 43, 0.14);
+      --green: #25d366;
+      --green-dark: #169c49;
+      --red: #c62828;
+      --red-soft: rgba(198, 40, 40, 0.1);
+      --border: rgba(44, 27, 18, 0.11);
+      --shadow: 0 10px 28px rgba(44, 27, 18, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(201, 122, 43, 0.12), transparent 38%),
+        radial-gradient(circle at bottom left, rgba(201, 122, 43, 0.08), transparent 34%),
+        var(--bg);
+      color: var(--cacao);
+      line-height: 1.45;
+      padding-bottom: 105px;
+      min-height: 100vh;
+    }
+
+    /* TOP BAR DUEÑA / DEMO */
+    .topbar {
+      background: var(--cacao);
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f3e4d0;
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .top-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .top-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+    /* HERO */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 14px;
+      text-align: center;
+    }
+
+    .hero-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #d88b3a, #9e5614);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 10px 24px rgba(158, 86, 20, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      color: var(--cacao);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* CONTROLES STICKY */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 247, 240, 0.93);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+
+    .controls-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px 10px 38px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--cacao);
+      outline: none;
+    }
+
+    .search-wrap input:focus { border-color: var(--gold); }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--cacao-mid);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--cacao);
+      color: #fff;
+      border-color: var(--cacao);
+    }
+
+    /* CONTENEDOR */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* SECCIONES Y TARJETAS CLIENTE */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .section-head h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.32rem;
+      color: var(--cacao);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card.soldout {
+      opacity: 0.62;
+      background: #f5f2ed;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--cacao);
+      line-height: 1.25;
+    }
+
+    .card-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .badge-stock {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(22, 156, 73, 0.11);
+      color: var(--green-dark);
+    }
+
+    .badge-out {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .btn-add {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add:hover { background: var(--gold-dark); }
+    .btn-add:disabled {
+      background: #cbbba9;
+      cursor: not-allowed;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--cacao);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      font-weight: 800;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* PANEL DUEÑA */
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .admin-card {
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .admin-card h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--cacao);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cacao-mid);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--cacao);
+      background: #fffcf8;
+    }
+
+    .btn-primary {
+      background: var(--cacao);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #3f271a; }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-row {
+      display: grid;
+      grid-template-columns: 1fr 115px auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .admin-row:last-child { border-bottom: none; }
+
+    .admin-prod-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .admin-prod-cat {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .price-input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--cacao);
+      text-align: right;
+    }
+
+    .price-input:focus { border-color: var(--gold); outline: none; }
+
+    .stock-toggle {
+      border: none;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stock-toggle.on { background: rgba(22, 156, 73, 0.14); color: var(--green-dark); }
+    .stock-toggle.off { background: var(--red-soft); color: var(--red); }
+
+    .del-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--red);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cacao);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      display: none;
+      z-index: 90;
+    }
+
+    .toast.show { display: block; }
+
+    /* BARRA FLOTANTE PEDIDO */
+    .cart-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 680px;
+      background: var(--cacao);
+      color: #fff;
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: 0 16px 38px rgba(44, 27, 18, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .cart-bar.visible { display: flex; }
+
+    .cart-count {
+      font-size: 0.76rem;
+      color: #e6d5c3;
+    }
+
+    .cart-total {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffd188;
+    }
+
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: #e6d5c3;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      background: var(--green);
+      color: #062511;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* MODAL QR */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 8, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .qr-box {
+      display: inline-flex;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .qr-box img {
+      width: 190px;
+      height: 190px;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .admin-row {
+        grid-template-columns: 1fr 95px;
+      }
+      .cart-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .cart-actions { justify-content: center; }
+      .btn-wa { flex: 1; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span>🥐 App QR Panadería · Demo Interactiva</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="top-btn" type="button" id="openQrBtn">📱 Ver QR</button>
+      <button class="top-btn" type="button" id="toggleModeBtn">⚙️ Modo Dueña</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-icon">🥖</div>
+    <h1 id="shopTitle">Panadería Artesanal</h1>
+    <p class="hero-sub" id="shopSub">Escaneá, elegí tus productos frescos y enviá tu pedido directo por WhatsApp.</p>
+  </header>
+
+  <!-- VISTA CLIENTE -->
+  <div id="clientView">
+    <nav class="controls">
+      <div class="controls-inner">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="Buscar facturas, pan, medialunas, miga, tartas..." />
+        </div>
+        <div class="tabs" id="categoryTabs"></div>
+      </div>
+    </nav>
+
+    <main class="container" id="menuContainer"></main>
+  </div>
+
+  <!-- VISTA MODO DUEÑA (EDITAR PRECIOS DESDE EL CELULAR) -->
+  <section class="container admin-panel" id="adminView">
+    <div class="admin-card">
+      <h3>🏪 Datos del Local</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="cfgName">Nombre de la Panadería</label>
+          <input id="cfgName" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfgWa">WhatsApp de Pedidos (sin + ni espacios)</label>
+          <input id="cfgWa" type="text" placeholder="5493865000000" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="cfgSub">Subtítulo / Horario</label>
+        <input id="cfgSub" type="text" />
+      </div>
+      <button class="btn-primary" type="button" id="saveConfigBtn">💾 Guardar Datos del Local</button>
+    </div>
+
+    <div class="admin-card">
+      <h3>💲 Actualizar Precios y Stock en 1 Toque</h3>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+        Cambiá el precio o marcá si se agotó hoy. Se actualiza al instante en la carta QR de tus clientes.
+      </p>
+      <div id="adminItemsList"></div>
+    </div>
+
+    <div class="admin-card">
+      <h3>➕ Agregar Nuevo Producto</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="newCat">Sección</label>
+          <select id="newCat">
+            <option value="panificacion">🥖 Panificación</option>
+            <option value="facturas">🥐 Facturas &amp; Medialunas</option>
+            <option value="dulces">🍰 Tartas &amp; Dulces</option>
+            <option value="salados">🥪 Salados &amp; Miga</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newName">Nombre del producto</label>
+          <input id="newName" type="text" placeholder="Ej: Pan dulce artesanal" />
+        </div>
+        <div class="field">
+          <label for="newPrice">Precio ($ ARS)</label>
+          <input id="newPrice" type="number" placeholder="5500" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="newDesc">Descripción corta</label>
+        <input id="newDesc" type="text" placeholder="Ej: Recién horneado, por 500g" />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-gold" type="button" id="addProdBtn">+ Agregar al Menú</button>
+        <button class="del-btn" type="button" id="resetDemoBtn">↺ Restaurar Demo Original</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA FLOTANTE PEDIDO -->
+  <aside class="cart-bar" id="cartBar">
+    <div>
+      <div class="cart-count" id="cartCount">0 productos</div>
+      <div class="cart-total" id="cartTotal">$0</div>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-clear" type="button" id="clearCartBtn">Vaciar</button>
+      <a class="btn-wa" id="sendWaBtn" href="#" target="_blank" rel="noopener">📲 Enviar por WhatsApp</a>
+    </div>
+  </aside>
+
+  <!-- MODAL QR MOSTRADOR -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal">
+      <h3 id="qrShopName">Panadería Artesanal</h3>
+      <p>Este código QR va impreso en el mostrador o vidriera. El cliente escanea, ve los precios del día y te manda el pedido armado.</p>
+      <div class="qr-box">
+        <img id="qrImg" alt="Código QR Menú Panadería" />
+      </div>
+      <div>
+        <button class="btn-primary" type="button" id="closeQrBtn" style="width:100%;">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Guardado al instante</div>
+
+  <script>
+    const STORAGE_KEY = "demo_panaderia_qr_v1";
+
+    const DEFAULT_STATE = {
+      shopName: "Panadería Artesanal (Demo)",
+      shopSub: "Pan caliente y facturas recién horneadas · Armá tu pedido y envialo por WhatsApp",
+      whatsapp: "5493865444650",
+      items: [
+        { id: "p1", cat: "panificacion", name: "Pan Francés (x kg)", price: 2800, desc: "Crujiente recién salido del horno.", inStock: true },
+        { id: "p2", cat: "panificacion", name: "Pan Mignon / Flautita (x kg)", price: 3000, desc: "Ideal para acompañar comidas y picadas.", inStock: true },
+        { id: "p3", cat: "panificacion", name: "Pan de Molde Blanco / Integral", price: 3500, desc: "Feteado, suave y sin conservantes.", inStock: true },
+        { id: "p4", cat: "panificacion", name: "Criollitos / Bizcochos (x 1/2 kg)", price: 3200, desc: "Hojaldrados o comunes para el mate.", inStock: true },
+
+        { id: "f1", cat: "facturas", name: "Docena de Facturas Surtidas", price: 6500, desc: "Medialunas, vigilantes, cañoncitos con dulce de leche y crema pastelera.", inStock: true },
+        { id: "f2", cat: "facturas", name: "Media Docena de Facturas", price: 3500, desc: "Selección variada de 6 facturas frescas del día.", inStock: true },
+        { id: "f3", cat: "facturas", name: "Docena de Medialunas de Manteca", price: 6800, desc: "Tiernas, pintadas con almíbar.", inStock: true },
+        { id: "f4", cat: "facturas", name: "Chipá Artesanal (x 250g)", price: 3800, desc: "Bien queseros, horneados al momento.", inStock: true },
+
+        { id: "d1", cat: "dulces", name: "Pasta Frola Entera (Membrillo / Batata)", price: 9500, desc: "Masa tierna casera, rinde 8 porciones.", inStock: true },
+        { id: "d2", cat: "dulces", name: "Lemon Pie Entero", price: 12500, desc: "Crema cítrica suave y merengue italiano tostado.", inStock: true },
+        { id: "d3", cat: "dulces", name: "Budín Casero (Vainilla / Marmolado / Limón)", price: 4500, desc: "Esponjoso, ideal para la merienda.", inStock: true },
+        { id: "d4", cat: "dulces", name: "Alfajores de Maicena (x 6 u.)", price: 4200, desc: "Rellenos con abundante dulce de leche y coco.", inStock: true },
+
+        { id: "s1", cat: "salados", name: "Docena Triples de Miga Jamón y Queso", price: 14500, desc: "Pan de miga húmedo, súper cargados.", inStock: true },
+        { id: "s2", cat: "salados", name: "Media Docena Triples de Miga", price: 7800, desc: "Jamón y queso clásico (6 unidades).", inStock: true },
+        { id: "s3", cat: "salados", name: "Pizzetas Listas (x 6 u.)", price: 4500, desc: "Prepizza casera con salsa de tomate lista para hornear.", inStock: true },
+        { id: "s4", cat: "salados", name: "Empanadas de Jamón y Queso (x 6 u.)", price: 7200, desc: "Horneadas doradas y crocantes.", inStock: false }
+      ]
+    };
+
+    const CATEGORIES = [
+      { id: "panificacion", label: "🥖 Panificación" },
+      { id: "facturas", label: "🥐 Facturas & Medialunas" },
+      { id: "dulces", label: "🍰 Tartas & Dulces" },
+      { id: "salados", label: "🥪 Salados & Miga" }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let activeCat = "all";
+    let searchQuery = "";
+    let isAdmin = false;
+    const cart = {};
+
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const formatARS = (n) => "$" + Number(n || 0).toLocaleString("es-AR");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1900);
+    }
+
+    function renderHeader() {
+      document.getElementById("shopTitle").textContent = state.shopName;
+      document.getElementById("shopSub").textContent = state.shopSub;
+      document.getElementById("qrShopName").textContent = state.shopName;
+    }
+
+    function renderTabs() {
+      const el = document.getElementById("categoryTabs");
+      const tabs = [{ id: "all", label: "📋 Todo" }, ...CATEGORIES];
+      el.innerHTML = tabs.map(t => `
+        <button class="tab-btn ${activeCat === t.id ? "active" : ""}" data-cat="${t.id}" type="button">${t.label}</button>
+      `).join("");
+      el.querySelectorAll(".tab-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          activeCat = b.dataset.cat;
+          renderTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      const q = searchQuery.trim().toLowerCase();
+      let html = "";
+
+      CATEGORIES.forEach(cat => {
+        if (activeCat !== "all" && activeCat !== cat.id) return;
+        const items = state.items.filter(it => {
+          if (it.cat !== cat.id) return false;
+          if (!q) return true;
+          return it.name.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q);
+        });
+        if (!items.length) return;
+
+        html += `
+          <section class="section">
+            <div class="section-head">
+              <h2>${cat.label}</h2>
+              <span class="section-count">${items.length} opciones</span>
+            </div>
+            <div class="grid">
+              ${items.map(it => {
+                const qty = cart[it.id] || 0;
+                return `
+                  <article class="card ${it.inStock ? "" : "soldout"}">
+                    <div>
+                      <div class="card-top">
+                        <h3 class="card-name">${it.name}</h3>
+                        <span class="card-price">${formatARS(it.price)}</span>
+                      </div>
+                      <p class="card-desc">${it.desc}</p>
+                    </div>
+                    <div class="card-footer">
+                      ${it.inStock ? '<span class="badge-stock">Disponible hoy</span>' : '<span class="badge-out">Agotado hoy</span>'}
+                      ${!it.inStock
+                        ? `<button class="btn-add" type="button" disabled>Sin stock</button>`
+                        : qty === 0
+                          ? `<button class="btn-add" type="button" onclick="updateQty('${it.id}', 1)">+ Agregar</button>`
+                          : `<div class="qty-box">
+                               <button class="qty-btn" type="button" onclick="updateQty('${it.id}', -1)">−</button>
+                               <span class="qty-num">${qty}</span>
+                               <button class="qty-btn" type="button" onclick="updateQty('${it.id}', 1)">+</button>
+                             </div>`
+                      }
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html || `<p style="text-align:center;color:var(--muted);padding:32px 0;">No encontramos ese producto.</p>`;
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderMenu();
+      renderCartBar();
+    }
+
+    function renderCartBar() {
+      const bar = document.getElementById("cartBar");
+      if (isAdmin) {
+        bar.classList.remove("visible");
+        return;
+      }
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        bar.classList.remove("visible");
+        return;
+      }
+
+      let count = 0;
+      let total = 0;
+      const lines = [`Hola *${state.shopName}*! Quiero hacer este pedido:`];
+
+      entries.forEach(([id, qty]) => {
+        const it = state.items.find(x => x.id === id);
+        if (!it) return;
+        const sub = it.price * qty;
+        count += qty;
+        total += sub;
+        lines.push(`• ${qty}x ${it.name} (${formatARS(sub)})`);
+      });
+
+      lines.push("", `Total estimado: ${formatARS(total)}`);
+
+      document.getElementById("cartCount").textContent = `${count} ${count === 1 ? "producto" : "productos"}`;
+      document.getElementById("cartTotal").textContent = formatARS(total);
+      document.getElementById("sendWaBtn").href = `https://wa.me/${state.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+      bar.classList.add("visible");
+    }
+
+    function renderAdmin() {
+      document.getElementById("cfgName").value = state.shopName;
+      document.getElementById("cfgWa").value = state.whatsapp;
+      document.getElementById("cfgSub").value = state.shopSub;
+
+      const listEl = document.getElementById("adminItemsList");
+      listEl.innerHTML = state.items.map(it => {
+        const catObj = CATEGORIES.find(c => c.id === it.cat);
+        return `
+          <div class="admin-row">
+            <div>
+              <div class="admin-prod-title">${it.name}</div>
+              <div class="admin-prod-cat">${catObj ? catObj.label : it.cat}</div>
+            </div>
+            <input class="price-input" type="number" value="${it.price}" onchange="changePrice('${it.id}', this.value)" />
+            <button class="stock-toggle ${it.inStock ? "on" : "off"}" type="button" onclick="toggleStock('${it.id}')">
+              ${it.inStock ? "✓ Stock" : "✕ Agotado"}
+            </button>
+            <button class="del-btn" type="button" onclick="deleteItem('${it.id}')">🗑️</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function changePrice(id, val) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      it.price = Math.max(0, Number(val) || 0);
+      saveState();
+      renderMenu();
+      renderCartBar();
+      showToast("Precio actualizado al instante");
+    }
+
+    function toggleStock(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      it.inStock = !it.inStock;
+      if (!it.inStock) delete cart[id];
+      saveState();
+      renderAdmin();
+      renderMenu();
+      renderCartBar();
+      showToast(it.inStock ? "Marcado disponible" : "Marcado agotado");
+    }
+
+    function deleteItem(id) {
+      state.items = state.items.filter(x => x.id !== id);
+      delete cart[id];
+      saveState();
+      renderAdmin();
+      renderMenu();
+      renderCartBar();
+      showToast("Producto eliminado");
+    }
+
+    document.getElementById("toggleModeBtn").addEventListener("click", () => {
+      isAdmin = !isAdmin;
+      const btn = document.getElementById("toggleModeBtn");
+      document.getElementById("clientView").style.display = isAdmin ? "none" : "block";
+      document.getElementById("adminView").classList.toggle("active", isAdmin);
+      btn.classList.toggle("active", isAdmin);
+      btn.textContent = isAdmin ? "👀 Ver como Cliente" : "⚙️ Modo Dueña";
+      if (isAdmin) renderAdmin();
+      renderCartBar();
+    });
+
+    document.getElementById("saveConfigBtn").addEventListener("click", () => {
+      state.shopName = document.getElementById("cfgName").value.trim() || "Panadería Artesanal";
+      state.whatsapp = document.getElementById("cfgWa").value.replace(/\D/g, "") || "5493865444650";
+      state.shopSub = document.getElementById("cfgSub").value.trim();
+      saveState();
+      renderHeader();
+      renderCartBar();
+      showToast("Datos del local guardados");
+    });
+
+    document.getElementById("addProdBtn").addEventListener("click", () => {
+      const cat = document.getElementById("newCat").value;
+      const name = document.getElementById("newName").value.trim();
+      const price = Number(document.getElementById("newPrice").value) || 0;
+      const desc = document.getElementById("newDesc").value.trim() || "Elaboración artesanal del día.";
+      if (!name || price <= 0) {
+        showToast("Completá nombre y precio");
+        return;
+      }
+      state.items.unshift({
+        id: "p_" + Date.now(),
+        cat,
+        name,
+        price,
+        desc,
+        inStock: true
+      });
+      document.getElementById("newName").value = "";
+      document.getElementById("newPrice").value = "";
+      document.getElementById("newDesc").value = "";
+      saveState();
+      renderAdmin();
+      renderMenu();
+      showToast("Producto agregado al menú");
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_STATE);
+      Object.keys(cart).forEach(k => delete cart[k]);
+      saveState();
+      renderHeader();
+      renderAdmin();
+      renderMenu();
+      renderCartBar();
+      showToast("Demo restaurada");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      renderMenu();
+      renderCartBar();
+    });
+
+    document.getElementById("openQrBtn").addEventListener("click", () => {
+      const targetUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://tu-panaderia-qr.netlify.app";
+      document.getElementById("qrImg").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(targetUrl)}`;
+      document.getElementById("qrModal").classList.add("open");
+    });
+
+    document.getElementById("closeQrBtn").addEventListener("click", () => {
+      document.getElementById("qrModal").classList.remove("open");
+    });
+
+    renderHeader();
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
